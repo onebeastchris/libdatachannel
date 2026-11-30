@@ -103,6 +103,8 @@ typedef struct {
 	uint16_t portRangeEnd;
 	int mtu;
 	int maxMessageSize;
+	bool manualDataChannelDscp;
+	int dataChannelDscp;
 } rtcConfiguration;
 ```
 
@@ -125,6 +127,8 @@ Arguments:
   - `portRangeEnd` (optional): last port (included) of the allowed local port (0 if unused)
   - `mtu` (optional): manually set the Maximum Transfer Unit (MTU) for the connection (0 if automatic)
   - `maxMessageSize` (optional): manually set the local maximum message size for Data Channels (0 if default)
+  - `manualDataChannelDscp`: if true, use `dataChannelDscp` for Data Channel packets and the DTLS handshake instead of the default AF11 (10)
+  - `dataChannelDscp` (optional): the DSCP to use, 0 to 63, for instance 0 for best effort (ignored if `manualDataChannelDscp` is false)
 
 Return value: the identifier of the new Peer Connection or a negative error code.
 

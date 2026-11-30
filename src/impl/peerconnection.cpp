@@ -67,6 +67,9 @@ PeerConnection::PeerConnection(Configuration config_) : config(std::move(config_
 	if (config.portRangeEnd && config.portRangeBegin > config.portRangeEnd)
 		throw std::invalid_argument("Invalid port range");
 
+	if (config.dataChannelDscp && *config.dataChannelDscp > 63)
+		throw std::invalid_argument("Invalid Data Channel DSCP value");
+
 	if (config.mtu) {
 		if (*config.mtu < 576) // Min MTU for IPv4
 			throw std::invalid_argument("Invalid MTU value");
@@ -292,6 +295,9 @@ shared_ptr<DtlsTransport> PeerConnection::initDtlsTransport() {
 			                                            fingerprintAlgorithm, verifierCallback,
 			                                            dtlsStateChangeCallback);
 		}
+
+		if (config.dataChannelDscp)
+			transport->setHandshakeDscp(*config.dataChannelDscp);
 
 		return emplaceTransport(this, &mDtlsTransport, std::move(transport));
 

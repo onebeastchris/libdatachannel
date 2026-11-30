@@ -447,6 +447,12 @@ int rtcCreatePeerConnection(const rtcConfiguration *config) {
 		if (config->maxMessageSize)
 			c.maxMessageSize = size_t(config->maxMessageSize);
 
+		if (config->manualDataChannelDscp) {
+			if (config->dataChannelDscp < 0 || config->dataChannelDscp > 63)
+				throw std::invalid_argument("Data Channel DSCP must be between 0 and 63");
+			c.dataChannelDscp = static_cast<unsigned int>(config->dataChannelDscp);
+		}
+
 		return emplacePeerConnection(std::make_shared<PeerConnection>(std::move(c)));
 	});
 }

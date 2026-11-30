@@ -212,6 +212,8 @@ typedef struct {
 	int mtu;                 // <= 0 means automatic
 	int maxMessageSize;      // <= 0 means default
 	bool disableFingerprintVerification;
+	bool manualDataChannelDscp;
+	int dataChannelDscp; // 0-63, ignored if manualDataChannelDscp is false (default AF11)
 } rtcConfiguration;
 
 typedef struct {
