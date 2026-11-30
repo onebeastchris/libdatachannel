@@ -90,6 +90,9 @@ struct RTC_CPP_EXPORT Configuration {
 	// Local maximum message size for Data Channels
 	optional<size_t> maxMessageSize;
 
+	// DSCP for Data Channel packets and the DTLS handshake, 0 to 63, default AF11 (10)
+	optional<unsigned int> dataChannelDscp;
+
 	// Certificates and private keys
 	optional<string> certificatePemFile;
 	optional<string> keyPemFile;

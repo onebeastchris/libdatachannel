@@ -174,6 +174,9 @@ SctpTransport::SctpTransport(shared_ptr<Transport> lower, const Configuration &c
                              state_callback stateChangeCallback)
     : Transport(lower, std::move(stateChangeCallback)),
       mMaxMessageSize(config.maxMessageSize.value_or(DEFAULT_LOCAL_MAX_MESSAGE_SIZE)),
+      // Recommended medium-priority DSCP value, AF11: Assured Forwarding class 1, low drop
+      // probability. See https://www.rfc-editor.org/rfc/rfc8837.html#section-5
+      mDscp(config.dataChannelDscp.value_or(10)),
       mPorts(std::move(ports)), mSendQueue(0, message_size_func),
       mBufferedAmountCallback(std::move(bufferedAmountCallback)) {
 	onRecv(std::move(recvCallback));
@@ -484,9 +487,7 @@ void SctpTransport::incoming(message_ptr message) {
 }
 
 bool SctpTransport::outgoing(message_ptr message) {
-	// Set recommended medium-priority DSCP value
-	// See https://www.rfc-editor.org/rfc/rfc8837.html#section-5
-	message->dscp = 10; // AF11: Assured Forwarding class 1, low drop probability
+	message->dscp = mDscp;
 	return Transport::outgoing(std::move(message));
 }
 

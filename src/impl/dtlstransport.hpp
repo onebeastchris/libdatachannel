@@ -41,6 +41,8 @@ public:
 	virtual bool send(message_ptr message) override; // false if dropped
 
 	bool isClient() const { return mIsClient; }
+	// DSCP for the handshake, until a message sets its own
+	void setHandshakeDscp(unsigned int dscp) { mCurrentDscp = dscp; }
 	// Whether the remote ended the connection with a close_notify
 	bool remoteClosed() const { return mRemoteClosed; }
 
