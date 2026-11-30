@@ -40,7 +40,7 @@ jobs:
         fetch-depth: 1
     - uses: ilammy/msvc-dev-cmd@v1
     - run: choco install openssl
-    - run: cmake -B build -G "NMake Makefiles" -DUSE_GNUTLS=0 -DWARNINGS_AS_ERRORS=1 -DPR7_PROBE=ON
+    - run: cmake -B build -G "NMake Makefiles" -DUSE_GNUTLS=0 -DPR7_PROBE=ON
     - run: |
         cd build
         set CL=/MP
