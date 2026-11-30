@@ -484,9 +484,11 @@ void SctpTransport::incoming(message_ptr message) {
 }
 
 bool SctpTransport::outgoing(message_ptr message) {
-	// Set recommended medium-priority DSCP value
-	// See https://www.rfc-editor.org/rfc/rfc8837.html#section-5
-	message->dscp = 10; // AF11: Assured Forwarding class 1, low drop probability
+	// Best effort (DF), the DSCP for the default "low" data channel priority in RFC 8837 section 5.
+	// AF11, the "medium" value, maps to the 802.11 background access category on access points
+	// that use the top three DSCP bits as the user priority (RFC 8325 section 4.2.8; Linux before
+	// 6.8), where it is starved whenever other traffic shares the link.
+	message->dscp = 0;
 	return Transport::outgoing(std::move(message));
 }
 

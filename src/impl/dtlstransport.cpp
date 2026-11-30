@@ -104,9 +104,8 @@ DtlsTransport::DtlsTransport(shared_ptr<IceTransport> lower, certificate_ptr cer
 		throw;
 	}
 
-	// Set recommended medium-priority DSCP value for handshake
-	// See https://www.rfc-editor.org/rfc/rfc8837.html#section-5
-	mCurrentDscp = 10; // AF11: Assured Forwarding class 1, low drop probability
+	// Send the handshake as best effort (DF), like the data channel traffic that follows it
+	mCurrentDscp = 0;
 }
 
 DtlsTransport::~DtlsTransport() {
@@ -430,9 +429,8 @@ DtlsTransport::DtlsTransport(shared_ptr<IceTransport> lower, certificate_ptr cer
 		throw;
 	}
 
-	// Set recommended medium-priority DSCP value for handshake
-	// See https://www.rfc-editor.org/rfc/rfc8837.html#section-5
-	mCurrentDscp = 10; // AF11: Assured Forwarding class 1, low drop probability
+	// Send the handshake as best effort (DF), like the data channel traffic that follows it
+	mCurrentDscp = 0;
 }
 
 DtlsTransport::~DtlsTransport() {
@@ -836,9 +834,8 @@ DtlsTransport::DtlsTransport(shared_ptr<IceTransport> lower, certificate_ptr cer
 		throw;
 	}
 
-	// Set recommended medium-priority DSCP value for handshake
-	// See https://www.rfc-editor.org/rfc/rfc8837.html#section-5
-	mCurrentDscp = 10; // AF11: Assured Forwarding class 1, low drop probability
+	// Send the handshake as best effort (DF), like the data channel traffic that follows it
+	mCurrentDscp = 0;
 }
 
 DtlsTransport::~DtlsTransport() {
