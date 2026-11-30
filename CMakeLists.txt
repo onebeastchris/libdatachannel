@@ -680,3 +680,10 @@ if(ICE_UDP_MUX_TESTS AND NOT USE_NICE AND NOT WIN32 AND NOT USE_GNUTLS AND NOT U
     add_test(NAME ice-udp-mux-pending COMMAND ice-udp-mux-pending-test)
     set_tests_properties(ice-udp-mux-pending PROPERTIES TIMEOUT 30)
 endif()
+
+# Test-only probe for opencollab-incubator/libdatachannel#7
+if(PR7_PROBE)
+	add_executable(pr7-probe pr7-probe/probe.cpp)
+	set_target_properties(pr7-probe PROPERTIES CXX_STANDARD 17)
+	target_link_libraries(pr7-probe datachannel-static Usrsctp::Usrsctp)
+endif()
