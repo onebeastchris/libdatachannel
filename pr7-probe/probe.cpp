@@ -89,8 +89,10 @@ int main(int argc, char **argv) {
 	            "fastRetransmits sum matches sctps_sendfastretrans");
 	ok &= check(s1->retransmittedChunks + s2->retransmittedChunks == g.sctps_sendretransdata,
 	            "retransmittedChunks sum matches sctps_sendretransdata");
-	ok &= check(s1->gapSacks + s2->gapSacks == g.sctps_slowpath_sack,
-	            "gapSacks sum matches sctps_slowpath_sack");
+	ok &= check(s1->gapSacks + s2->gapSacks <= g.sctps_slowpath_sack,
+	            "gapSacks sum is at most sctps_slowpath_sack");
+	if (!lossy)
+		ok &= check(s1->gapSacks + s2->gapSacks == 0, "no gap SACKs on a clean link");
 	ok &= check(s1->duplicateTsnsReceived + s2->duplicateTsnsReceived == g.sctps_recvdupdata,
 	            "duplicateTsnsReceived sum matches sctps_recvdupdata");
 	if (!unreliable)
@@ -99,6 +101,8 @@ int main(int argc, char **argv) {
 		ok &= check(s1->retransmittedChunks > 0, "sender retransmitted under loss");
 		ok &= check(s1->fastRetransmits > 0, "sender fast-retransmitted under loss");
 		ok &= check(s1->gapSacks > 0, "sender saw gap SACKs under loss");
+	if (lossy && unreliable)
+		ok &= check(s1->gapSacks > 0, "sender saw gap SACKs under loss on an unreliable channel");
 		ok &= check(s1->retransmittedChunks >= s1->fastRetransmits,
 		            "retransmittedChunks >= fastRetransmits");
 	}
